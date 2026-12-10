@@ -15,3 +15,7 @@ experiments/*
 !experiments/.gitkeep
 *.zip
 tensorboard/
+
+# local-only copies of docs/codebase
+docs/*.docx
+docs/*.pdf
