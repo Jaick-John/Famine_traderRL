@@ -12,4 +12,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: pytest
+      - run: python -m pytest  # puts repo root on sys.path so `data`/`envs` import
