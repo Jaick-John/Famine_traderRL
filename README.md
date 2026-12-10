@@ -28,6 +28,26 @@ date: train 60% / val 15% / test 25%. Training uses train, evaluation during
 training uses val, and `analysis/compare.py` and `demo/demo_run.py` use test.
 Set `data_source: null` to use synthetic data instead.
 
+## Results
+
+Out-of-sample test period (last 25% of the real data), starting capital $10,000:
+
+| Agent | Final value | Total return | Sharpe | Max drawdown |
+|---|---|---|---|---|
+| **PPO (ours)** | **$9,851** | **-1.5%** | **0.10** | **-18.5%** |
+| Random | $9,315 | -6.8% | -0.26 | -21.5% |
+| Buy-and-Hold | $9,157 | -8.4% | -0.10 | -32.4% |
+| Rule-Based | $9,026 | -9.7% | -0.33 | -25.4% |
+
+In a falling wheat market the PPO agent lost the least, had the only positive Sharpe ratio and the smallest drawdown
+(full metrics in `analysis/results/metrics.csv`).
+
+![Portfolio curves](analysis/results/portfolio_curves.png)
+
+| Sharpe ratio | Total return |
+|---|---|
+| ![Sharpe](analysis/results/sharpe_bar.png) | ![Return](analysis/results/return_bar.png) |
+
 ## Structure
 
 - `envs/` gymnasium environment (owner: Jaick)
